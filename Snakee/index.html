@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snakee</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234CAF50'%3E%3Crect x='2' y='10' width='6' height='4' rx='2'/%3E%3Crect x='6' y='6' width='6' height='4' rx='2'/%3E%3Crect x='10' y='2' width='6' height='4' rx='2'/%3E%3Crect x='16' y='2' width='4' height='4' rx='2'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1><img src="assets/logo.svg" alt="Snakee Logo" style="width: 40px; height: 40px; vertical-align: middle; margin-right: 10px;">Snakee</h1>
+        <div class="game-info">
+            <div class="score">分数: <span id="score">0</span></div>
+            <div class="high-score">最高分: <span id="highScore">0</span></div>
+        </div>
+        <canvas id="gameCanvas" width="600" height="400"></canvas>
+        <div class="game-controls">
+            <div class="game-mode">
+                <button id="singlePlayerBtn" class="mode-btn active">单人模式</button>
+                <button id="battleModeBtn" class="mode-btn">大作战模式</button>
+            </div>
+            <button id="startBtn">开始游戏</button>
+            <button id="pauseBtn" disabled>暂停</button>
+            <div class="speed-control">
+                <label for="speedSlider">速度:</label>
+                <input type="range" id="speedSlider" min="50" max="300" value="150" step="10">
+                <span id="speedValue">中等</span>
+            </div>
+            <div class="color-control">
+                <label for="snakeColorPicker">蛇的颜色:</label>
+                <div class="color-options">
+                    <button class="color-btn" data-color="#4CAF50" style="background-color: #4CAF50; border: 2px solid #2E7D32;"></button>
+                    <button class="color-btn" data-color="#2196F3" style="background-color: #2196F3; border: 2px solid #0D47A1;"></button>
+                    <button class="color-btn" data-color="#FF9800" style="background-color: #FF9800; border: 2px solid #E65100;"></button>
+                    <button class="color-btn" data-color="#F44336" style="background-color: #F44336; border: 2px solid #B71C1C;"></button>
+                    <button class="color-btn" data-color="#9C27B0" style="background-color: #9C27B0; border: 2px solid #4A148C;"></button>
+                    <input type="color" id="customColorPicker" value="#4CAF50">
+                </div>
+            </div>
+            <div class="mobile-controls">
+                <button id="upBtn">↑</button>
+                <div class="middle-controls">
+                    <button id="leftBtn">←</button>
+                    <button id="downBtn">↓</button>
+                    <button id="rightBtn">→</button>
+                </div>
+            </div>
+            <div class="ai-snake-info" id="aiSnakeInfo" style="display: none;">
+                <div class="ai-snake-scores">
+                    <div class="ai-score">AI分数: <span id="aiScore">0</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="game-instructions">
+            <p>使用方向键控制蛇的移动，或者点击屏幕上的方向按钮</p>
+            <p>吃到食物加分，撞到墙壁或自己的身体游戏结束</p>
+            <p id="battleInstruction" style="display: none;">大作战模式: 吃掉AI蛇的尾巴可以获得高分，小心不要被AI蛇撞到！</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
